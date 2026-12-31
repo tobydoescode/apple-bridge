@@ -1,23 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "assignees": ["tobydoescode"],
+  "extends": ["github>tobydoescode/renovate-config//presets/default#v0.1.0"],
   "platformAutomerge": true,
   "packageRules": [
     {
+      "description": "Patch updates still automerge, as in the shared default, but only once the release is 3 days old",
       "matchUpdateTypes": ["patch"],
-      "automerge": true,
       "minimumReleaseAge": "3 days"
-    },
-    {
-      "matchUpdateTypes": ["minor"],
-      "automerge": false,
-      "minimumReleaseAge": "7 days"
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "minimumReleaseAge": "30 days"
     }
   ]
 }
